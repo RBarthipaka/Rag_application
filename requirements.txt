@@ -1,0 +1,4 @@
+pypdf==6.19.0
+nltk
+sentence-transformers
+google

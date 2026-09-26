@@ -1,0 +1,113 @@
+# =========================
+# Python
+# =========================
+
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environment
+venv/
+env/
+.venv/
+ENV/
+
+# =========================
+# Environment variables
+# =========================
+
+# .env
+# .env.*
+# !.env.example
+
+# =========================
+# IDE / Editors
+# =========================
+
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# =========================
+# OS files
+# =========================
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# macOS
+.DS_Store
+
+# =========================
+# Logs
+# =========================
+
+*.log
+logs/
+
+# =========================
+# Test / Coverage
+# =========================
+
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+
+# =========================
+# Build / Distribution
+# =========================
+
+build/
+dist/
+*.egg-info/
+
+# =========================
+# Jupyter
+# =========================
+
+.ipynb_checkpoints/
+
+# =========================
+# Local PDF / Documents
+# =========================
+
+*.pdf
+*.docx
+*.doc
+
+# =========================
+# Generated data
+# =========================
+
+data/
+output/
+outputs/
+tmp/
+temp/
+
+# =========================
+# ML / Embedding cache
+# =========================
+
+.cache/
+.cache_huggingface/
+huggingface/
+models/
+
+# =========================
+# Vector database
+# =========================
+
+qdrant_storage/
+
+# =========================
+# Secrets / Credentials
+# =========================
+
+*.pem
+*.key
+credentials.json
+service-account.json
