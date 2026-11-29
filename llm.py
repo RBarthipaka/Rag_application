@@ -2,7 +2,7 @@ import os
 import time
 from dotenv import load_dotenv
 from google import genai
-from google.genai import errors
+from google.genai import errors, types
 
 load_dotenv()
 
@@ -11,7 +11,7 @@ client = genai.Client(
 )
 
 # Models tried in order if a higher-priority one is unavailable
-_MODELS = ["gemini-3.8-flash", "gemini-3.5-flash", "gemini-2.5-flash"]
+_MODELS = ["gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-3.8-flash"]
 
 
 def generate_response(
@@ -62,22 +62,24 @@ Answer:
 
     last_error = None
     for model_name in _MODELS:
-        for attempt in range(1, 4):          # up to 3 retries per model
-            try:
-                print(f"[LLM] Trying {model_name} (attempt {attempt})...")
-                response = client.models.generate_content(
-                    model=model_name,
-                    contents=prompt
-                )
-                return response.text
-            except errors.ServerError as e:
-                print(f"[LLM] {model_name} unavailable: {e}. Waiting {attempt * 5}s...")
-                last_error = e
-                time.sleep(attempt * 5)
-            except Exception as e:
-                print(f"[LLM] Unexpected error with {model_name}: {e}")
-                last_error = e
-                break   # don't retry on non-server errors
+        try:
+            print(f"[LLM] Trying {model_name}...")
+            response = client.models.generate_content(
+                model=model_name,
+                contents=prompt,
+                config=types.GenerateContentConfig(
+                    automatic_function_calling=types.AutomaticFunctionCallingConfig(
+                        disable=True
+                    )
+                ),
+            )
+            return response.text
+        except errors.ServerError as e:
+            print(f"[LLM] {model_name} unavailable: {e}. Switching to next model...")
+            last_error = e
+        except Exception as e:
+            print(f"[LLM] Unexpected error with {model_name}: {e}")
+            last_error = e
 
     raise RuntimeError(
         f"All models failed. Last error: {last_error}"

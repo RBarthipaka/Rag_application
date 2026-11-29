@@ -1,4 +1,10 @@
 pypdf==6.19.0
+python-docx
 nltk
 sentence-transformers
-google
+google-genai
+python-dotenv
+numpy
+fastapi
+uvicorn[standard]
+python-multipart

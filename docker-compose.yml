@@ -1,0 +1,43 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    container_name: rag-backend
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      - UPLOAD_DIR=/app/uploads
+      - DEFAULT_DOCUMENT_PATH=/app/Rakesh_Barthipaka_Resume_AIAgenticDeveloper_NTTDATA.pdf
+    volumes:
+      - ./uploads:/app/uploads
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    restart: unless-stopped
+
+  frontend:
+    image: node:22-alpine
+    container_name: rag-frontend
+    working_dir: /app
+    volumes:
+      - ./frontend:/app
+      - frontend_node_modules:/app/node_modules
+    environment:
+      - VITE_API_PROXY_TARGET=http://backend:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+    # Explicit React build command followed by serving the production bundle
+    command: sh -c "npm install && npm run build && npx vite preview --host 0.0.0.0 --port 3000 --strictPort"
+    restart: unless-stopped
+
+volumes:
+  frontend_node_modules:
